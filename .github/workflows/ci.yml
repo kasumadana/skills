@@ -1,0 +1,33 @@
+name: Pramana Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    name: Skill Validation & Quality Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate SKILL.md specification
+        run: node scripts/validate-skill.mjs
+
+      - name: Verify markdown links integrity
+        run: node scripts/check-links.mjs
+
+      - name: Run test suite and fixtures
+        run: npm test
+
+      - name: Self-detect repository codebase
+        run: node scripts/detect.mjs scripts/

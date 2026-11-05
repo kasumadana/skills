@@ -1,0 +1,31 @@
+{
+  "name": "pramana",
+  "version": "2.0.0",
+  "description": "Evidence-first craftsmanship and verification skill for autonomous coding agents",
+  "type": "module",
+  "main": "scripts/detect.mjs",
+  "bin": {
+    "pramana": "scripts/detect.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate-skill.mjs",
+    "check-links": "node scripts/check-links.mjs",
+    "detect": "node scripts/detect.mjs .",
+    "ci": "npm run validate && npm run check-links && npm test && npm run detect"
+  },
+  "keywords": [
+    "agent-skill",
+    "craftsmanship",
+    "anti-slop",
+    "quality-gate",
+    "clean-code",
+    "ground-truth",
+    "yagni"
+  ],
+  "author": "Kasuma Dana",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
