@@ -1,0 +1,12 @@
+{
+  "name": "kasumadana-skills",
+  "description": "Lean, evidence-first agent skills for engineering, product, marketing and creative work.",
+  "version": "3.0.0",
+  "author": {
+    "name": "Kasuma Dana"
+  },
+  "homepage": "https://github.com/kasumadana/skills",
+  "repository": "https://github.com/kasumadana/skills",
+  "license": "MIT",
+  "skills": "./skills/"
+}

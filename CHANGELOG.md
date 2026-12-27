@@ -1,9 +1,50 @@
 # Changelog
 
-All notable changes to Pramana will be documented in this file.
+All notable changes to this repository will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [3.0.0] - 2026-12-28
+
+### Summary
+
+The repository is now a collection of skills (renamed from `pramana` to
+`skills`). Pramana stays as the core skill, joined by 20 new skills across
+engineering, product, marketing, creative and meta work. The repo installs
+as a Claude Code plugin and through `npx skills`.
+
+### Changed
+
+- **Breaking:** Pramana moved from the repo root to `skills/core/pramana/`.
+  The detector is now `skills/core/pramana/scripts/detect.mjs`. Install a
+  single skill with `npx skills@latest add kasumadana/skills --skill pramana`.
+- Pramana's description now says when to use it, and its version lives in
+  the repo manifests instead of the skill frontmatter.
+- `scripts/validate-skill.mjs` became `scripts/validate-skills.mjs`, which
+  checks every skill against the Agent Skills spec and the house rules.
+
+### Added
+
+- Core: `terse` (token-light replies).
+- Engineering: `diagnose`, `tdd`, `code-review`, `git-commit-pr`,
+  `spec-to-tickets`, `nextjs-supabase`.
+- Product: `product-context`, `grill-idea`, `naming`.
+- Marketing: `copywriting`, `seo-audit`, `launch-plan`, `social-content`,
+  `outreach`.
+- Creative: `roblox-game`, `roblox-monetization`, `asset-3d`, `brand-kit`.
+- Meta: `write-skill`.
+- `evals/evals.json` for every skill: trigger and behaviour cases.
+- Claude Code plugin and marketplace (`.claude-plugin/`) and a Codex plugin
+  manifest (`.codex-plugin/`).
+- `scripts/check-manifest.mjs` keeps skills, manifests and READMEs in step.
+- `scripts/bump-version.mjs` sets one version across all manifests.
+- `AGENTS.md` (also `CLAUDE.md`) with the repo rules, `drafts/`, `archive/`
+  and `template/`.
+
+### Removed
+
+- The comparison table with other skill repos from the README.
 
 ## [2.0.0] - 2026-11-05
 

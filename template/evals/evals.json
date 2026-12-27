@@ -1,0 +1,8 @@
+{
+  "skill_name": "my-skill",
+  "evals": [
+    { "id": 1, "prompt": "<a typical request>", "should_trigger": true, "assertions": ["<something a reviewer can check>"] },
+    { "id": 2, "prompt": "<the same request, phrased casually>", "should_trigger": true, "assertions": ["<something a reviewer can check>"] },
+    { "id": 3, "prompt": "<a near miss that should not trigger>", "should_trigger": false, "assertions": [] }
+  ]
+}

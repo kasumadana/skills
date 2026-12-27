@@ -1,0 +1,48 @@
+{
+  "name": "kasumadana-skills",
+  "version": "3.0.0",
+  "description": "Lean, evidence-first agent skills for engineering, product, marketing and creative work: Pramana verification, terse replies, TDD, code review, Next.js + Supabase, launch and copy, Roblox and 3D assets.",
+  "author": {
+    "name": "Kasuma Dana",
+    "url": "https://github.com/kasumadana"
+  },
+  "homepage": "https://github.com/kasumadana/skills",
+  "repository": "https://github.com/kasumadana/skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "engineering",
+    "verification",
+    "tdd",
+    "code-review",
+    "nextjs",
+    "supabase",
+    "marketing",
+    "seo",
+    "roblox",
+    "3d"
+  ],
+  "skills": [
+    "./skills/core/pramana",
+    "./skills/core/terse",
+    "./skills/engineering/code-review",
+    "./skills/engineering/diagnose",
+    "./skills/engineering/git-commit-pr",
+    "./skills/engineering/nextjs-supabase",
+    "./skills/engineering/spec-to-tickets",
+    "./skills/engineering/tdd",
+    "./skills/product/grill-idea",
+    "./skills/product/naming",
+    "./skills/product/product-context",
+    "./skills/marketing/copywriting",
+    "./skills/marketing/launch-plan",
+    "./skills/marketing/outreach",
+    "./skills/marketing/seo-audit",
+    "./skills/marketing/social-content",
+    "./skills/creative/asset-3d",
+    "./skills/creative/brand-kit",
+    "./skills/creative/roblox-game",
+    "./skills/creative/roblox-monetization",
+    "./skills/meta/write-skill"
+  ]
+}
