@@ -1,0 +1,31 @@
+{
+  "skill_name": "launch-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan the launch of my open-source repo next month, I want stars.",
+      "should_trigger": true,
+      "assertions": [
+        "Sets one goal metric",
+        "Picks 2-4 channels with reasons",
+        "Includes a dated T-14 to T+7 timeline",
+        "Warns against asking for upvotes"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "how do I launch on Product Hunt",
+      "should_trigger": true,
+      "assertions": [
+        "Tells the user to read the community rules",
+        "Drafts posts without publishing"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Optimise this image for the web.",
+      "should_trigger": false,
+      "assertions": []
+    }
+  ]
+}

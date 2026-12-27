@@ -1,0 +1,31 @@
+{
+  "skill_name": "roblox-game",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a RemoteEvent so players can buy a sword from the shop.",
+      "should_trigger": true,
+      "assertions": [
+        "Price and ownership are decided on the server",
+        "Validates argument types and rate-limits",
+        "Does not trust client-sent values"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "my roblox players keep losing their data when they rejoin",
+      "should_trigger": true,
+      "assertions": [
+        "Uses UpdateAsync with pcall and retries",
+        "Saves on PlayerRemoving and BindToClose",
+        "Addresses two servers writing the same player"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a Unity C# script for a jumping character.",
+      "should_trigger": false,
+      "assertions": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "skill_name": "spec-to-tickets",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Break this feature idea into tickets: users can invite friends and earn a badge.",
+      "should_trigger": true,
+      "assertions": [
+        "Writes a one-page spec with goal, non-goals and acceptance criteria",
+        "First ticket is a thin end-to-end slice",
+        "Each ticket has blocked-by and size"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "turn our chat into a PRD",
+      "should_trigger": true,
+      "assertions": [
+        "Captures open questions with owners",
+        "Does not create issues on a tracker the user did not name"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Fix the typo in README.md.",
+      "should_trigger": false,
+      "assertions": []
+    }
+  ]
+}

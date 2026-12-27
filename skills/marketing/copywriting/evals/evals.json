@@ -1,0 +1,31 @@
+{
+  "skill_name": "copywriting",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Rewrite the hero section of our landing page, it's too vague.",
+      "should_trigger": true,
+      "assertions": [
+        "Reads the product context file or asks who, what action and why trust",
+        "Gives 2 headline options with a pick",
+        "Does not invent metrics or testimonials",
+        "Marks missing proof as PROOF NEEDED"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "write pricing page copy for our 3 plans",
+      "should_trigger": true,
+      "assertions": [
+        "Answers objections like price and switching cost",
+        "CTA labels say what happens"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Fix this SQL query, it returns duplicates.",
+      "should_trigger": false,
+      "assertions": []
+    }
+  ]
+}

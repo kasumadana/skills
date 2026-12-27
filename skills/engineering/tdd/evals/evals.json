@@ -1,0 +1,31 @@
+{
+  "skill_name": "tdd",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Let's build the coupon discount logic test-first.",
+      "should_trigger": true,
+      "assertions": [
+        "Names the public interface to test through",
+        "Writes one failing test before implementation code",
+        "Runs the test and confirms it fails for the expected reason",
+        "Does not write all tests up front"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "red-green-refactor this bug: totals are wrong when the cart is empty",
+      "should_trigger": true,
+      "assertions": [
+        "Writes a failing test for the empty cart first",
+        "Mocks only system boundaries"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Explain what a monad is.",
+      "should_trigger": false,
+      "assertions": []
+    }
+  ]
+}

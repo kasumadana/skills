@@ -1,0 +1,32 @@
+{
+  "skill_name": "diagnose",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "This test passes locally but fails in CI about one time in five. Figure out why.",
+      "should_trigger": true,
+      "assertions": [
+        "Reproduces by running the test many times",
+        "Lists ranked hypotheses such as shared state, timing or order",
+        "Fixes the root cause instead of adding a retry",
+        "Adds or keeps a regression test"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "the api got way slower after yesterday's deploy",
+      "should_trigger": true,
+      "assertions": [
+        "Records a baseline timing before changing anything",
+        "Checks recent commits or bisects",
+        "Changes one thing at a time"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add a dark mode toggle to the settings page.",
+      "should_trigger": false,
+      "assertions": []
+    }
+  ]
+}

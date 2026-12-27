@@ -1,0 +1,31 @@
+{
+  "skill_name": "social-content",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Turn this week's commits into a build-in-public thread for X.",
+      "should_trigger": true,
+      "assertions": [
+        "Uses a real source from the commits",
+        "First line is a hook stating the payoff",
+        "Does not invent results",
+        "Drafts only, does not post"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "make me a content calendar for LinkedIn for my personal brand",
+      "should_trigger": true,
+      "assertions": [
+        "Agrees content pillars",
+        "Gives a week-by-week table with source and format"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Translate this paragraph into French.",
+      "should_trigger": false,
+      "assertions": []
+    }
+  ]
+}

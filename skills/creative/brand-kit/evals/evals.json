@@ -1,0 +1,30 @@
+{
+  "skill_name": "brand-kit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a brand kit for my personal brand with colours and fonts.",
+      "should_trigger": true,
+      "assertions": [
+        "Starts from existing assets if any",
+        "Checks colour contrast against WCAG AA and reports ratios",
+        "Exports tokens as JSON and CSS"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "we need consistent branding across our 3 projects",
+      "should_trigger": true,
+      "assertions": [
+        "Keeps one source of truth for tokens",
+        "Checks font licences"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a SQL migration that adds a column.",
+      "should_trigger": false,
+      "assertions": []
+    }
+  ]
+}

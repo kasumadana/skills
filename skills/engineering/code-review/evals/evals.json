@@ -1,0 +1,31 @@
+{
+  "skill_name": "code-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review PR #42 before I merge it.",
+      "should_trigger": true,
+      "assertions": [
+        "Diffs against the PR base branch",
+        "Checks callers of changed functions",
+        "Reports findings with severity, file:line and evidence",
+        "States which checks ran and what was not reviewed"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "can you look over my changes since main?",
+      "should_trigger": true,
+      "assertions": [
+        "Uses the merge base with main",
+        "Does not pad with style nits a linter would catch"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write me a new REST endpoint for user profiles.",
+      "should_trigger": false,
+      "assertions": []
+    }
+  ]
+}
