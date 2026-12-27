@@ -1,4 +1,4 @@
-name: Pramana Quality Gate
+name: CI
 
 on:
   push:
@@ -6,9 +6,12 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  quality:
-    name: Skill Validation & Quality Tests
+  checks:
+    name: Skills, manifests and tests
     runs-on: ubuntu-latest
 
     steps:
@@ -20,14 +23,17 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate SKILL.md specification
-        run: node scripts/validate-skill.mjs
+      - name: Validate skills
+        run: node scripts/validate-skills.mjs
 
-      - name: Verify markdown links integrity
+      - name: Check manifests and READMEs
+        run: node scripts/check-manifest.mjs
+
+      - name: Check markdown links
         run: node scripts/check-links.mjs
 
-      - name: Run test suite and fixtures
+      - name: Run tests
         run: npm test
 
-      - name: Self-detect repository codebase
-        run: node scripts/detect.mjs scripts/
+      - name: Self-detect repository scripts
+        run: node skills/core/pramana/scripts/detect.mjs scripts/

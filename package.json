@@ -1,31 +1,39 @@
 {
-  "name": "pramana",
-  "version": "2.0.0",
-  "description": "Evidence-first craftsmanship and verification skill for autonomous coding agents",
+  "name": "kasumadana-skills",
+  "version": "3.0.0",
+  "description": "Lean, evidence-first agent skills for engineering, product, marketing and creative work",
   "type": "module",
-  "main": "scripts/detect.mjs",
   "bin": {
-    "pramana": "scripts/detect.mjs"
+    "pramana": "skills/core/pramana/scripts/detect.mjs"
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "validate": "node scripts/validate-skill.mjs",
+    "validate": "node scripts/validate-skills.mjs",
+    "check-manifest": "node scripts/check-manifest.mjs",
     "check-links": "node scripts/check-links.mjs",
-    "detect": "node scripts/detect.mjs .",
-    "ci": "npm run validate && npm run check-links && npm test && npm run detect"
+    "detect": "node skills/core/pramana/scripts/detect.mjs scripts/",
+    "bump": "node scripts/bump-version.mjs",
+    "ci": "npm run validate && npm run check-manifest && npm run check-links && npm test && npm run detect"
   },
   "keywords": [
-    "agent-skill",
-    "craftsmanship",
-    "anti-slop",
-    "quality-gate",
-    "clean-code",
-    "ground-truth",
-    "yagni"
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "skills",
+    "engineering",
+    "marketing",
+    "product",
+    "roblox",
+    "verification"
   ],
   "author": "Kasuma Dana",
   "license": "MIT",
   "engines": {
     "node": ">=20.0.0"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kasumadana/skills"
   }
 }
