@@ -1,0 +1,32 @@
+{
+  "skill_name": "tech-writing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "nobody can get our project running from the readme",
+      "should_trigger": true,
+      "assertions": [
+        "Follows it on a clean setup",
+        "Fixes the existing page",
+        "Runs every command"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "document the webhook endpoint for partners",
+      "should_trigger": true,
+      "assertions": [
+        "Reference shape with complete example",
+        "Lists errors and limits",
+        "Examples were run"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a landing page that sells the API.",
+      "should_trigger": false,
+      "expected_skill": "copywriting",
+      "assertions": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "skill_name": "mobile",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "our app loses what the user typed when they switch to WhatsApp and come back",
+      "should_trigger": true,
+      "assertions": [
+        "Reproduces with process death",
+        "Saves and restores state",
+        "Tests on both platforms"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "get this build ready for the App Store and Play",
+      "should_trigger": true,
+      "assertions": [
+        "Checks current store requirements at the source",
+        "Plans a staged rollout",
+        "Leaves submission to the user"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make our landing page work on small screens.",
+      "should_trigger": false,
+      "expected_skill": "frontend",
+      "assertions": []
+    }
+  ]
+}

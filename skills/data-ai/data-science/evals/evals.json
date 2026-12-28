@@ -1,0 +1,32 @@
+{
+  "skill_name": "data-science",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "signups went up 8% the week after the redesign, so it worked right?",
+      "should_trigger": true,
+      "assertions": [
+        "Looks for other causes and seasonality",
+        "Gives an interval",
+        "Avoids causal words without a design"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "how long do we need to run this test?",
+      "should_trigger": true,
+      "assertions": [
+        "Asks for baseline and smallest effect that matters",
+        "Computes sample size",
+        "Fixes the stop rule in advance"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Build a dashboard of weekly signups.",
+      "should_trigger": false,
+      "expected_skill": "data-analysis",
+      "assertions": []
+    }
+  ]
+}

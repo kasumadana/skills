@@ -1,0 +1,32 @@
+{
+  "skill_name": "data-engineering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "yesterday's sales numbers were counted twice in the warehouse",
+      "should_trigger": true,
+      "assertions": [
+        "Finds why a re-run duplicates",
+        "Makes the load idempotent",
+        "Adds a uniqueness test"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "we need our app data and Stripe data in one place for reporting",
+      "should_trigger": true,
+      "assertions": [
+        "Considers a managed connector first",
+        "Keeps raw data",
+        "States grain and freshness"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Which plan has the best retention?",
+      "should_trigger": false,
+      "expected_skill": "data-analysis",
+      "assertions": []
+    }
+  ]
+}

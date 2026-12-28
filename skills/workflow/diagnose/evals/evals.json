@@ -1,0 +1,32 @@
+{
+  "skill_name": "diagnose",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "the api got way slower after yesterday's deploy",
+      "should_trigger": true,
+      "assertions": [
+        "Records a baseline number before changing anything",
+        "Compares versions or bisects",
+        "Tests one cause at a time"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "This test passes locally but fails in CI about one time in five.",
+      "should_trigger": true,
+      "assertions": [
+        "Runs it many times to raise the failure rate",
+        "Lists ranked causes with predictions",
+        "Fixes the cause instead of adding a retry"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Production is down right now, customers can't log in!",
+      "should_trigger": false,
+      "expected_skill": "sre",
+      "assertions": []
+    }
+  ]
+}

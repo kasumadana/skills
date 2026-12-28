@@ -1,0 +1,31 @@
+{
+  "skill_name": "terse",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "be brief, you're burning my tokens",
+      "should_trigger": true,
+      "assertions": [
+        "First sentence is the answer",
+        "No greeting, recap or closing offer",
+        "Code and numbers unchanged"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Which port does the dev server use?",
+      "should_trigger": true,
+      "assertions": [
+        "One short line",
+        "Exact port number and where it is set"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the onboarding guide for new hires.",
+      "should_trigger": false,
+      "expected_skill": "tech-writing",
+      "assertions": []
+    }
+  ]
+}

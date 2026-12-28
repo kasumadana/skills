@@ -1,0 +1,32 @@
+{
+  "skill_name": "copywriting",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "our homepage says \"the all-in-one platform to supercharge your workflow\", make it better",
+      "should_trigger": true,
+      "assertions": [
+        "Asks or reads who it is for",
+        "Concrete headline options with a pick",
+        "Marks missing proof"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "tighten this product description, keep it sounding like me",
+      "should_trigger": true,
+      "assertions": [
+        "Keeps the voice",
+        "Cuts and shows changes",
+        "No new claims"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Why does our signup page convert so badly?",
+      "should_trigger": false,
+      "expected_skill": "growth",
+      "assertions": []
+    }
+  ]
+}

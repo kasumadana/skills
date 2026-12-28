@@ -1,0 +1,31 @@
+{
+  "skill_name": "3d-art",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "my character's elbow collapses when it bends",
+      "should_trigger": true,
+      "assertions": [
+        "Checks edge flow and weights at the extreme pose",
+        "Tests the fix with poses"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want a set of ten market stalls that look different but fit together",
+      "should_trigger": true,
+      "assertions": [
+        "Builds from shared parts or a script",
+        "Same texel density and scale",
+        "Names and exports as a set"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Design the logo for my studio.",
+      "should_trigger": false,
+      "expected_skill": "brand-design",
+      "assertions": []
+    }
+  ]
+}

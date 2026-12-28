@@ -1,9 +1,58 @@
 # Changelog
 
-All notable changes to Pramana will be documented in this file.
+All notable changes to this repository will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [3.0.0] - 2026-12-28
+
+### Summary
+
+The repository is now a collection (renamed from `pramana` to `skills`): 46
+universal skills covering every role on a product team, one install command,
+and working rules that make agents use the skills without being asked.
+
+### Changed
+
+- **Breaking:** Pramana moved from the repo root to `skills/core/pramana/`.
+  The detector is now `skills/core/pramana/scripts/detect.mjs`. Install one
+  skill with `npx skills@latest add kasumadana/skills --skill pramana`.
+- Pramana is rewritten around two words, lazy and proven. Its references moved
+  to the skills that own the subject: UI to `product-design`, copy to
+  `copywriting`, naming to `brand-design`, runtime to `backend`, `devops` and
+  `security`.
+- `scripts/validate-skill.mjs` became `scripts/validate-skills.mjs`. It checks
+  every skill against the Agent Skills spec and the house rules, including a
+  budget for the size of the whole skill list.
+
+### Added
+
+- Core: `terse`.
+- Workflow: `grill`, `spec`, `domain-model`, `research`, `prototype`, `tdd`,
+  `diagnose`, `code-review`, `commit-pr`, `delegate`, `handoff`, `write-skill`.
+- Engineering: `architecture`, `frontend`, `backend`, `database`, `mobile`,
+  `devops`, `sre`, `security`, `qa`, `game-dev`.
+- Data and AI: `ai-engineering`, `ml-engineering`, `data-science`,
+  `data-engineering`, `data-analysis`.
+- Product: `product-context`, `product-management`, `product-research`,
+  `project-management`, `tech-writing`, `customer-support`.
+- Design: `product-design`, `brand-design`, `game-design`, `3d-art`.
+- Marketing and sales: `product-marketing`, `copywriting`,
+  `content-marketing`, `seo`, `paid-ads`, `growth`, `sales`.
+- An installer (`bin/`) that installs the skills and writes the working rules
+  (`rules/global.md`) into the user-level instructions of each AI harness, with
+  `status`, `uninstall`, `print` and `--dry-run`. See `docs/global-rules.md`.
+- A Claude Code plugin and marketplace with a session hook that supplies the
+  same rules, and a Codex plugin manifest.
+- `evals/evals.json` for every skill, with near misses that name the skill
+  that should fire instead.
+- `scripts/check-manifest.mjs`, `scripts/bump-version.mjs`, `AGENTS.md`,
+  `drafts/`, `archive/` and `template/`.
+
+### Removed
+
+- The comparison table with other skill repos from the README.
 
 ## [2.0.0] - 2026-11-05
 

@@ -1,0 +1,32 @@
+{
+  "skill_name": "ml-engineering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "our churn model was 0.92 AUC in the notebook but useless in production",
+      "should_trigger": true,
+      "assertions": [
+        "Checks leakage and training-serving skew",
+        "Compares logged serving features",
+        "Uses a time-based split"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "predict which deliveries will be late",
+      "should_trigger": true,
+      "assertions": [
+        "Starts from a rule baseline",
+        "Defines what is known at prediction time",
+        "Ties the metric to the cost of mistakes"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Did our new checkout increase sales?",
+      "should_trigger": false,
+      "expected_skill": "data-science",
+      "assertions": []
+    }
+  ]
+}

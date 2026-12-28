@@ -1,0 +1,32 @@
+{
+  "skill_name": "product-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "this dashboard is a mess, can you make it better?",
+      "should_trigger": true,
+      "assertions": [
+        "States the main task first",
+        "Removes and reorders before adding",
+        "Looks at the rendered page"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "design the empty state and errors for our upload screen",
+      "should_trigger": true,
+      "assertions": [
+        "Words say what happened and what to do",
+        "Covers partial and slow uploads",
+        "Reuses components"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The modal doesn't close with Escape.",
+      "should_trigger": false,
+      "expected_skill": "frontend",
+      "assertions": []
+    }
+  ]
+}

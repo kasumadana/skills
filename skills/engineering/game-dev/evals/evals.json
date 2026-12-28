@@ -1,0 +1,32 @@
+{
+  "skill_name": "game-dev",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "players are giving themselves infinite coins in our multiplayer game",
+      "should_trigger": true,
+      "assertions": [
+        "Moves authority to the server",
+        "Validates range, ownership and rate per message",
+        "Tests with a lying client"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "the game drops to 20 fps when 50 enemies spawn",
+      "should_trigger": true,
+      "assertions": [
+        "Profiles on the weakest device",
+        "Fixes the top cost",
+        "Shows numbers before and after"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Players quit after five minutes, how do we make the loop more fun?",
+      "should_trigger": false,
+      "expected_skill": "game-design",
+      "assertions": []
+    }
+  ]
+}

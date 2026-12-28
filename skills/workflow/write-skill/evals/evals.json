@@ -1,0 +1,31 @@
+{
+  "skill_name": "write-skill",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "every time I ask for a changelog it does it differently, can we fix that for good?",
+      "should_trigger": true,
+      "assertions": [
+        "Runs the task without a skill first",
+        "Writes a description with distinct triggers",
+        "Tests in a fresh session"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "our CLAUDE.md is 600 lines and the agent ignores half of it",
+      "should_trigger": true,
+      "assertions": [
+        "Removes no-ops and duplicates",
+        "Moves branch-only detail behind pointers"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write user docs for our public API.",
+      "should_trigger": false,
+      "expected_skill": "tech-writing",
+      "assertions": []
+    }
+  ]
+}

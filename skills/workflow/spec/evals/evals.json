@@ -1,0 +1,32 @@
+{
+  "skill_name": "spec",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We agreed on the CSV import. Break it down so two of us can start tomorrow.",
+      "should_trigger": true,
+      "assertions": [
+        "Tickets are vertical slices with blockers",
+        "Each ticket names its test",
+        "Covers malformed and empty files"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "write a PRD for team invites",
+      "should_trigger": true,
+      "assertions": [
+        "Has acceptance criteria a stranger can check",
+        "Lists out of scope",
+        "Names unknowns with an owner"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Should we even build team invites?",
+      "should_trigger": false,
+      "expected_skill": "grill",
+      "assertions": []
+    }
+  ]
+}

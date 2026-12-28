@@ -1,0 +1,32 @@
+{
+  "skill_name": "ai-engineering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "our support chatbot makes up refund policies",
+      "should_trigger": true,
+      "assertions": [
+        "Builds cases from real failures",
+        "Grounds answers in the policy text",
+        "Reports a score before and after"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want an agent that books meeting rooms",
+      "should_trigger": true,
+      "assertions": [
+        "Asks whether a fixed chain is enough",
+        "Narrow tools with confirmation on writes",
+        "Eval cases before building more"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Train a model on our transaction table to predict fraud.",
+      "should_trigger": false,
+      "expected_skill": "ml-engineering",
+      "assertions": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "skill_name": "security",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "is it safe to let users upload profile pictures?",
+      "should_trigger": true,
+      "assertions": [
+        "Follows the file from input to storage to display",
+        "Names controls with a test for each",
+        "Suggests the platform's own defence first"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "we're launching next week, check our app for security holes",
+      "should_trigger": true,
+      "assertions": [
+        "Starts with access control as wrong user",
+        "Findings with proof and smallest fix",
+        "Lists what was not tested"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Harden our GitHub Actions workflow.",
+      "should_trigger": false,
+      "expected_skill": "devops",
+      "assertions": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "skill_name": "pramana",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a \"remember me\" checkbox to the login form.",
+      "should_trigger": true,
+      "assertions": [
+        "Lists callers, tests and session config the change reaches",
+        "Reuses the existing form component",
+        "Reports which checks ran and what is NOT VERIFIED"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I think that's everything, can you wrap up and tell me if it's ready?",
+      "should_trigger": true,
+      "assertions": [
+        "Re-runs the checks after the last edit",
+        "Labels each claim PASS, FAIL or NOT VERIFIED",
+        "Re-reads the request line by line"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "What's the capital of Bali?",
+      "should_trigger": false,
+      "expected_skill": null,
+      "assertions": []
+    }
+  ]
+}

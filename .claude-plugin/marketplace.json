@@ -1,0 +1,28 @@
+{
+  "name": "kasumadana",
+  "owner": {
+    "name": "Kasuma Dana",
+    "url": "https://github.com/kasumadana"
+  },
+  "description": "Kasuma Dana's agent skills, as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "kasumadana-skills",
+      "source": "./",
+      "version": "3.0.0",
+      "description": "Lazy, proven, terse: agent skills for every role on a product team, from engineering and data to product, design and marketing.",
+      "category": "productivity",
+      "keywords": [
+        "skills",
+        "agent-skills",
+        "engineering",
+        "data",
+        "ai",
+        "product",
+        "design",
+        "marketing",
+        "verification"
+      ]
+    }
+  ]
+}

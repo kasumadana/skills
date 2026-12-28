@@ -1,0 +1,32 @@
+{
+  "skill_name": "frontend",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a searchable dropdown to the filter bar",
+      "should_trigger": true,
+      "assertions": [
+        "Checks native elements and existing components first",
+        "Works by keyboard with a label",
+        "Handles loading, empty and error"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "our product page feels sluggish when you tap things on mobile",
+      "should_trigger": true,
+      "assertions": [
+        "Measures INP or long tasks first",
+        "Fixes the largest cost",
+        "Shows before and after"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "This settings screen looks cluttered, how should it be laid out?",
+      "should_trigger": false,
+      "expected_skill": "product-design",
+      "assertions": []
+    }
+  ]
+}

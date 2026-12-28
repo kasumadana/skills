@@ -1,0 +1,31 @@
+{
+  "skill_name": "brand-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need a look for my youtube channel and website that feels like one thing",
+      "should_trigger": true,
+      "assertions": [
+        "Starts from one idea",
+        "Shows directions on real uses",
+        "Delivers tokens and a short guide"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "help me name my note-taking app",
+      "should_trigger": true,
+      "assertions": [
+        "Short list with reasons and a pick",
+        "Checks for collisions and says what was not checked"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Lay out our pricing page.",
+      "should_trigger": false,
+      "expected_skill": "product-design",
+      "assertions": []
+    }
+  ]
+}

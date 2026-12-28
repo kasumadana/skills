@@ -1,0 +1,32 @@
+{
+  "skill_name": "seo",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "our traffic dropped 40% since last month",
+      "should_trigger": true,
+      "assertions": [
+        "Rules out tracking and season",
+        "Splits clicks from impressions",
+        "Checks the date against releases and updates"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "how do we get mentioned when people ask ChatGPT for tools like ours?",
+      "should_trigger": true,
+      "assertions": [
+        "Follows current guidance from the search owners",
+        "Focuses on first-hand content and crawlability",
+        "Avoids fake mentions"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a thread about our new feature.",
+      "should_trigger": false,
+      "expected_skill": "content-marketing",
+      "assertions": []
+    }
+  ]
+}

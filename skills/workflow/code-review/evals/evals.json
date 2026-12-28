@@ -1,0 +1,32 @@
+{
+  "skill_name": "code-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "can you look over my branch before I merge?",
+      "should_trigger": true,
+      "assertions": [
+        "Diffs against the merge base",
+        "Each finding has a location and proof",
+        "Says what was not reviewed"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "the reviewer left 6 comments on my PR, handle them",
+      "should_trigger": true,
+      "assertions": [
+        "Checks each comment against the code first",
+        "Pushes back with a reason where a comment is wrong",
+        "Fixes one at a time with tests"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Threat model our login flow.",
+      "should_trigger": false,
+      "expected_skill": "security",
+      "assertions": []
+    }
+  ]
+}

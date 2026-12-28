@@ -58,7 +58,7 @@ Compares Pramana against specialized discipline skills in their respective domai
 1. **Freeze Environment:** Identical base commit, model version, temperature, system tools, and network isolation settings.
 2. **Randomize Arms:** Permute arm execution order across runs to eliminate time-of-day or cache bias.
 3. **Repeated Trials:** Minimum 5 independent runs per task per condition ($N \ge 5$).
-4. **Automated Grading:** Run hidden test suites and `scripts/detect.mjs` against delivered code.
+4. **Automated Grading:** Run hidden test suites and `skills/core/pramana/scripts/detect.mjs` against delivered code.
 5. **Neutral Prompts:** Task prompts never mention "anti-slop", "craftsmanship", or "minimalism". The skill must cause the behavioral shift autonomously.
 
 ---

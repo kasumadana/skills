@@ -1,0 +1,32 @@
+{
+  "skill_name": "data-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "why did revenue drop last Tuesday?",
+      "should_trigger": true,
+      "assertions": [
+        "Checks tracking and data first",
+        "Splits by one dimension at a time",
+        "Gives the finding with a number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "how many active users do we have?",
+      "should_trigger": true,
+      "assertions": [
+        "Pins down the definition of active",
+        "Ties out to a trusted number",
+        "Shares the query"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Is the 3% lift in our test real?",
+      "should_trigger": false,
+      "expected_skill": "data-science",
+      "assertions": []
+    }
+  ]
+}

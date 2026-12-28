@@ -1,0 +1,32 @@
+{
+  "skill_name": "qa",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "we ship Friday, what do we need to test?",
+      "should_trigger": true,
+      "assertions": [
+        "Ranks journeys by harm and likelihood",
+        "Picks the cheapest check for each",
+        "States what stays uncovered"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "write an end-to-end test for signup",
+      "should_trigger": true,
+      "assertions": [
+        "Locates by role or label",
+        "Creates its own data",
+        "Waits on state instead of sleeping"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add a unit test while I write this parser.",
+      "should_trigger": false,
+      "expected_skill": "tdd",
+      "assertions": []
+    }
+  ]
+}

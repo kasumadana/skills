@@ -1,0 +1,32 @@
+{
+  "skill_name": "growth",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "1000 people visit, 300 start signup, 40 finish",
+      "should_trigger": true,
+      "assertions": [
+        "Finds the biggest leak with numbers",
+        "Watches or asks people at that step",
+        "Removes steps first"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "customers keep cancelling after two months",
+      "should_trigger": true,
+      "assertions": [
+        "Looks at closed cohorts and reasons",
+        "Fixes value before offering discounts",
+        "Leaves cancelling easy"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Is version B's 4% lift significant?",
+      "should_trigger": false,
+      "expected_skill": "data-science",
+      "assertions": []
+    }
+  ]
+}

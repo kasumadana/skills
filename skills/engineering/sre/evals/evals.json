@@ -1,0 +1,32 @@
+{
+  "skill_name": "sre",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "checkout is returning 500s for everyone, help",
+      "should_trigger": true,
+      "assertions": [
+        "Restores service before root cause",
+        "Asks what changed",
+        "Keeps a timeline and asks before risky actions"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "we get 200 alerts a day and ignore them all",
+      "should_trigger": true,
+      "assertions": [
+        "Removes alerts without action",
+        "Proposes SLO burn-rate paging",
+        "Each page gets a runbook"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "One integration test is flaky.",
+      "should_trigger": false,
+      "expected_skill": "diagnose",
+      "assertions": []
+    }
+  ]
+}

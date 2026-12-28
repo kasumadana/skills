@@ -1,0 +1,31 @@
+{
+  "skill_name": "product-context",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to start marketing my app but haven't written down who it's for",
+      "should_trigger": true,
+      "assertions": [
+        "Reads the repo before asking",
+        "At most five questions with guesses",
+        "Leaves unknowns as TODO"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "our positioning changed, we now target schools instead of companies",
+      "should_trigger": true,
+      "assertions": [
+        "Updates only the changed fields",
+        "Dates the change"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the hero section for our landing page.",
+      "should_trigger": false,
+      "expected_skill": "copywriting",
+      "assertions": []
+    }
+  ]
+}

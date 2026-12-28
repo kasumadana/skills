@@ -1,0 +1,32 @@
+{
+  "skill_name": "architecture",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Should we split our monolith into microservices? We're 5 devs.",
+      "should_trigger": true,
+      "assertions": [
+        "Asks for or estimates load and team forces",
+        "Offers a boring option",
+        "States what would change the pick"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "every small feature touches 15 files, help",
+      "should_trigger": true,
+      "assertions": [
+        "Finds files that change together in git history",
+        "Proposes deeper modules",
+        "Steps that ship one at a time"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the endpoint that returns a user's orders.",
+      "should_trigger": false,
+      "expected_skill": "backend",
+      "assertions": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "skill_name": "research",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Does our version of the ORM support composite foreign keys?",
+      "should_trigger": true,
+      "assertions": [
+        "Checks the installed version in the lockfile",
+        "Opens the docs or source for that version",
+        "Cites the link"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "compare the three main payment providers for a small SaaS in Indonesia",
+      "should_trigger": true,
+      "assertions": [
+        "Uses each provider's own pricing page with a date",
+        "Separates sourced facts from inference"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Interview five customers about how they pay.",
+      "should_trigger": false,
+      "expected_skill": "product-research",
+      "assertions": []
+    }
+  ]
+}
