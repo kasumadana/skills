@@ -17,7 +17,7 @@ A helper knows only what its brief says, and its "done" is a claim.
 3. **Parallel helpers** when parts share no files, no state and no order.
 4. **A pipeline** (build, review, fix) for a long plan with checkable tasks.
 
-Two helpers editing the same file is rung 1.
+Two helpers editing the same file is rung 1. Helpers that change one repo side by side each get their own checkout, such as `git worktree`.
 
 ## Brief
 

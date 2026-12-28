@@ -10,4 +10,6 @@ Draft only. The user sends, signs and pays.
 
 **Community:** start one only if members would talk without you. Begin with ten people you invite by name, a reason to come back each week, and quick human answers. Clear rules, enforced. Measure members helping members.
 
+**Free tool or download:** solves one small, real part of the problem your product solves, on its own. Build it when people already search for it or do it by hand. Show the result first, ask for an email only for what comes after.
+
 **Events:** worth it when you can name twenty people you want to meet. Book talks before you go. Follow up within two days.

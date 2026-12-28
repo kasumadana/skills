@@ -35,8 +35,9 @@ Code quality of the result belongs to `frontend` or `mobile`. Reads `.agents/pro
 4. **Direction:** the brief and the existing brand win. When free, write three directions that differ in kind, reject the one any product could wear, commit to one.
 5. **Set a small system:** type scale, spacing scale, colours by role, corner and shadow rules. Reuse everywhere.
 6. **Words** with the layout: buttons say what happens, errors say what went wrong and how to fix it, empty screens say what goes here and start it.
-7. **All states**, with real and ugly content. Follow `references/states.md`.
-8. **Look at it rendered**, at three widths, and check it against `references/slop.md`.
+7. **Motion** only to show what changed, where it went, or that a press landed. Short, interruptible, and calm for people who ask for less.
+8. **All states**, with real and ugly content. Follow `references/states.md`.
+9. **Look at it rendered**, at three widths, and check it against `references/slop.md`.
 
 Refining keeps the identity and touches only what was named. Redesign keeps the facts and functions, and replaces the look on purpose.
 
