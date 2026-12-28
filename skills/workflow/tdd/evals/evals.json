@@ -1,0 +1,31 @@
+{
+  "skill_name": "tdd",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "add a discount calculator: 10% over 100k, 15% over 500k, never on sale items",
+      "should_trigger": true,
+      "assertions": [
+        "Writes one failing test first and shows it red",
+        "Tests the boundaries 100k and 500k",
+        "Runs the suite at the end"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need to change this invoice function but it has no tests and I'm scared",
+      "should_trigger": true,
+      "assertions": [
+        "Pins current behaviour first",
+        "Then changes it one behaviour at a time"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The checkout test fails one run in ten on CI.",
+      "should_trigger": false,
+      "expected_skill": "diagnose",
+      "assertions": []
+    }
+  ]
+}

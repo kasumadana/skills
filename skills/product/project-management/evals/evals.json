@@ -1,0 +1,32 @@
+{
+  "skill_name": "project-management",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "launch is in 5 weeks and I have no idea if we'll make it",
+      "should_trigger": true,
+      "assertions": [
+        "Works back from the date",
+        "Estimates as ranges",
+        "Offers scope to drop"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "write the weekly update for my boss, here are my notes",
+      "should_trigger": true,
+      "assertions": [
+        "Leads with on track, at risk or late",
+        "Five lines",
+        "States what is needed from whom"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Break this feature into tickets with acceptance criteria.",
+      "should_trigger": false,
+      "expected_skill": "spec",
+      "assertions": []
+    }
+  ]
+}

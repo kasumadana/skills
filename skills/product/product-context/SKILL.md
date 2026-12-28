@@ -1,42 +1,33 @@
 ---
 name: product-context
-description: >-
-  Create or update `.agents/product.md`, the one shared file that records who
-  the product is for, what problem it solves, positioning, proof, voice and
-  goals, so other skills stop asking the same questions. Use when starting
-  marketing, copy, launch or product work in a repo that has no product
-  context file, or when the user wants to define or update positioning, ICP,
-  audience, voice or pricing.
+description: One shared product file others read. Use when audience, positioning or voice is undefined before product, design or marketing work.
 license: MIT
 ---
 
 # Product context
 
-Write it once, read it everywhere. Never invent a fact to fill a field.
+Work **lazy** (the smallest thing that fully does the job), **prove** it, reply **terse**. Full rules: `pramana`, `terse`.
+
+`.agents/product.md`: written once, read by every product, design and marketing skill, so nobody asks twice.
+
+## Ladder
+
+1. **It exists and fits:** read it, carry on.
+2. **Another tool wrote one** (`.agents/product-marketing.md`, `PRODUCT.md`): use that one.
+3. **Fill the gap** this task needs, in place.
+4. **Write a new one** from `references/template.md`.
 
 ## Steps
 
-1. **Look before asking.** Read, in order: `.agents/product.md`,
-   `.agents/product-marketing.md` (same purpose, other tools use it),
-   `README.md`, the landing page source, `package.json`, docs, and pricing
-   code. Fill every field you can from what you read.
-2. **Ask for the gaps**, at most 5 questions per round, most important first,
-   each with your best guess for the user to confirm or fix.
-3. **Write** `.agents/product.md` using `references/template.md`. Keep it under
-   ~150 lines. Mark anything unknown as `TODO:` with the question.
-4. **Date it** at the top. When updating, change only what changed and keep
-   the user's own wording.
+1. Read what is already there: README, landing page source, docs, pricing code, reviews, support threads. Fill every field you can, noting where it came from.
+2. Ask only for what is left, five questions at most, each with your best guess to confirm.
+3. Write it, under 100 lines, dated. Unknown fields say `TODO: <question>`.
+4. On update, touch only what changed. Keep the user's words.
 
-## Rules
+One primary audience. The customer's own phrases beat yours. Proof is only what exists and may be shown: real numbers with date and source, real quotes with permission.
 
-- Proof is only what exists: real metrics, real customers, real quotes with
-  permission. No placeholders that look real.
-- Use the customer's words for the problem where you have them (reviews,
-  support messages, interviews).
-- One primary audience. Others go under "Secondary".
-- Write in the language the product speaks to its users.
+**Done when** a stranger could say who it is for, why they would pick it, and how it talks.
 
-## Output
+## Report
 
-The file path, the fields you filled from sources (with the source), and the
-open TODO questions.
+Path, fields filled with their source, open TODOs.

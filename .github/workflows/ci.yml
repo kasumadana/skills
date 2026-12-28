@@ -36,4 +36,4 @@ jobs:
         run: npm test
 
       - name: Self-detect repository scripts
-        run: node skills/core/pramana/scripts/detect.mjs scripts/
+        run: npm run detect

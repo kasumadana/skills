@@ -1,0 +1,31 @@
+{
+  "skill_name": "grill",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to build an app that lets neighbours share tools. Thoughts?",
+      "should_trigger": true,
+      "assertions": [
+        "Asks numbered questions with a recommended answer each",
+        "Covers what people do today and the riskiest belief",
+        "Builds nothing yet"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "poke holes in my plan to rewrite everything in Rust",
+      "should_trigger": true,
+      "assertions": [
+        "Looks up facts in the repo before asking",
+        "Names the condition that would stop the rewrite"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The grill plan is agreed. Write it up as a spec with acceptance criteria.",
+      "should_trigger": false,
+      "expected_skill": "spec",
+      "assertions": []
+    }
+  ]
+}

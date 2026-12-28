@@ -1,0 +1,32 @@
+{
+  "skill_name": "paid-ads",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I've spent $500 on Facebook ads and got nothing",
+      "should_trigger": true,
+      "assertions": [
+        "Checks tracking and page before the ads",
+        "Compares cost with customer value",
+        "Names the next test with a stop rule"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "should we run google ads or instagram for a local bakery class?",
+      "should_trigger": true,
+      "assertions": [
+        "Chooses by whether people already search",
+        "Sizes a test budget",
+        "Leaves spending to the user"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our ad traffic arrives but the signup form loses them.",
+      "should_trigger": false,
+      "expected_skill": "growth",
+      "assertions": []
+    }
+  ]
+}

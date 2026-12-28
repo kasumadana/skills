@@ -9,38 +9,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Summary
 
-The repository is now a collection of skills (renamed from `pramana` to
-`skills`). Pramana stays as the core skill, joined by 20 new skills across
-engineering, product, marketing, creative and meta work. The repo installs
-as a Claude Code plugin and through `npx skills`.
+The repository is now a collection (renamed from `pramana` to `skills`): 46
+universal skills covering every role on a product team, one install command,
+and working rules that make agents use the skills without being asked.
 
 ### Changed
 
 - **Breaking:** Pramana moved from the repo root to `skills/core/pramana/`.
-  The detector is now `skills/core/pramana/scripts/detect.mjs`. Install a
-  single skill with `npx skills@latest add kasumadana/skills --skill pramana`.
-- Pramana's description now says when to use it, and its version lives in
-  the repo manifests instead of the skill frontmatter.
-- `scripts/validate-skill.mjs` became `scripts/validate-skills.mjs`, which
-  checks every skill against the Agent Skills spec and the house rules.
+  The detector is now `skills/core/pramana/scripts/detect.mjs`. Install one
+  skill with `npx skills@latest add kasumadana/skills --skill pramana`.
+- Pramana is rewritten around two words, lazy and proven. Its references moved
+  to the skills that own the subject: UI to `product-design`, copy to
+  `copywriting`, naming to `brand-design`, runtime to `backend`, `devops` and
+  `security`.
+- `scripts/validate-skill.mjs` became `scripts/validate-skills.mjs`. It checks
+  every skill against the Agent Skills spec and the house rules, including a
+  budget for the size of the whole skill list.
 
 ### Added
 
-- Core: `terse` (token-light replies).
-- Engineering: `diagnose`, `tdd`, `code-review`, `git-commit-pr`,
-  `spec-to-tickets`, `nextjs-supabase`.
-- Product: `product-context`, `grill-idea`, `naming`.
-- Marketing: `copywriting`, `seo-audit`, `launch-plan`, `social-content`,
-  `outreach`.
-- Creative: `roblox-game`, `roblox-monetization`, `asset-3d`, `brand-kit`.
-- Meta: `write-skill`.
-- `evals/evals.json` for every skill: trigger and behaviour cases.
-- Claude Code plugin and marketplace (`.claude-plugin/`) and a Codex plugin
-  manifest (`.codex-plugin/`).
-- `scripts/check-manifest.mjs` keeps skills, manifests and READMEs in step.
-- `scripts/bump-version.mjs` sets one version across all manifests.
-- `AGENTS.md` (also `CLAUDE.md`) with the repo rules, `drafts/`, `archive/`
-  and `template/`.
+- Core: `terse`.
+- Workflow: `grill`, `spec`, `domain-model`, `research`, `prototype`, `tdd`,
+  `diagnose`, `code-review`, `commit-pr`, `delegate`, `handoff`, `write-skill`.
+- Engineering: `architecture`, `frontend`, `backend`, `database`, `mobile`,
+  `devops`, `sre`, `security`, `qa`, `game-dev`.
+- Data and AI: `ai-engineering`, `ml-engineering`, `data-science`,
+  `data-engineering`, `data-analysis`.
+- Product: `product-context`, `product-management`, `product-research`,
+  `project-management`, `tech-writing`, `customer-support`.
+- Design: `product-design`, `brand-design`, `game-design`, `3d-art`.
+- Marketing and sales: `product-marketing`, `copywriting`,
+  `content-marketing`, `seo`, `paid-ads`, `growth`, `sales`.
+- An installer (`bin/`) that installs the skills and writes the working rules
+  (`rules/global.md`) into the user-level instructions of each AI harness, with
+  `status`, `uninstall`, `print` and `--dry-run`. See `docs/global-rules.md`.
+- A Claude Code plugin and marketplace with a session hook that supplies the
+  same rules, and a Codex plugin manifest.
+- `evals/evals.json` for every skill, with near misses that name the skill
+  that should fire instead.
+- `scripts/check-manifest.mjs`, `scripts/bump-version.mjs`, `AGENTS.md`,
+  `drafts/`, `archive/` and `template/`.
 
 ### Removed
 

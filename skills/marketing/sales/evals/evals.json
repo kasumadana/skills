@@ -1,0 +1,32 @@
+{
+  "skill_name": "sales",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm a freelance web developer, how do I get my first clients?",
+      "should_trigger": true,
+      "assertions": [
+        "Starts with people already known",
+        "Short list with a reason now",
+        "Drafts for the user to send"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "the client says our quote is too high",
+      "should_trigger": true,
+      "assertions": [
+        "Asks what is behind it",
+        "Offers scope options before a discount",
+        "Leaves price to the user"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Set up a welcome email series for new signups.",
+      "should_trigger": false,
+      "expected_skill": "growth",
+      "assertions": []
+    }
+  ]
+}

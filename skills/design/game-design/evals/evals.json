@@ -1,0 +1,32 @@
+{
+  "skill_name": "game-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "people try my obstacle game once and leave",
+      "should_trigger": true,
+      "assertions": [
+        "Finds the first big drop",
+        "Looks at the core loop before adding features",
+        "Proposes a playtest"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "how should I make money from my game without annoying players?",
+      "should_trigger": true,
+      "assertions": [
+        "Sells expression or convenience over power",
+        "Honest prices and odds",
+        "Extra care with minors"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The jump feels laggy in multiplayer.",
+      "should_trigger": false,
+      "expected_skill": "game-dev",
+      "assertions": []
+    }
+  ]
+}

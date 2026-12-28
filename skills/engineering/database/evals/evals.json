@@ -1,0 +1,32 @@
+{
+  "skill_name": "database",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "orders list takes 9 seconds since we passed 2 million rows",
+      "should_trigger": true,
+      "assertions": [
+        "Reads the actual query plan",
+        "Changes one thing and compares",
+        "Mentions write cost of a new index"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "rename the column user_name to handle in production",
+      "should_trigger": true,
+      "assertions": [
+        "Splits into expand, backfill, switch, contract",
+        "Names locks",
+        "Has a way back"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Build a daily pipeline that copies orders to the warehouse.",
+      "should_trigger": false,
+      "expected_skill": "data-engineering",
+      "assertions": []
+    }
+  ]
+}

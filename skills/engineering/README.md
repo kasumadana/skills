@@ -1,10 +1,16 @@
 # Engineering
 
-Daily coding work: debugging, tests, review, commits and PRs, specs, and a stack guide for Next.js with Supabase.
+Building and running software.
 
-- **[code-review](./code-review/SKILL.md)**: Review a diff, branch or pull request for real defects: correctness, security, data loss, broken contracts and missing tests, each backed by evidence.
-- **[diagnose](./diagnose/SKILL.md)**: Disciplined loop for hard bugs, flaky tests and performance regressions: reproduce, shrink, hypothesise, prove, fix the root cause, guard it with a test.
-- **[git-commit-pr](./git-commit-pr/SKILL.md)**: Write commit messages and pull request descriptions that state intent and evidence: Conventional Commits, one change per commit, PR text with before/after and the checks that ran.
-- **[nextjs-supabase](./nextjs-supabase/SKILL.md)**: Build and review Next.js App Router apps backed by Supabase with safe defaults: server-first rendering, auth checked on the server, Row Level Security on every table, typed queries and versioned migrations.
-- **[spec-to-tickets](./spec-to-tickets/SKILL.md)**: Turn an idea, conversation or rough plan into a short spec with testable acceptance criteria, then into thin vertical tickets with blocking order.
-- **[tdd](./tdd/SKILL.md)**: Test-driven development in thin vertical slices: one failing behaviour test, the least code to pass, then refactor.
+| Role | Skill | Covers |
+|---|---|---|
+| Software architect, tech lead | [architecture](./architecture/SKILL.md) | Structure, boundaries, build or buy, untangling. |
+| Backend engineer | [backend](./backend/SKILL.md) | Endpoints, jobs, webhooks, integrations, API contracts. |
+| Database engineer, DBA | [database](./database/SKILL.md) | Modelling, slow queries, live migrations, row access. |
+| DevOps, platform engineer | [devops](./devops/SKILL.md) | CI, deploys, containers, infrastructure code, cost. |
+| Frontend engineer | [frontend](./frontend/SKILL.md) | Components, state, accessibility, speed. |
+| Game developer | [game-dev](./game-dev/SKILL.md) | Feel, multiplayer, saves, frame rate, in any engine. |
+| Mobile engineer | [mobile](./mobile/SKILL.md) | Lifecycle, offline, devices, store releases. |
+| QA, test engineer | [qa](./qa/SKILL.md) | Test plans, browser tests, ship or hold. |
+| Security engineer | [security](./security/SKILL.md) | Threat models, audits, login, AI systems. |
+| SRE, on-call engineer | [sre](./sre/SKILL.md) | Incidents, SLOs, alerts, observability, capacity. |

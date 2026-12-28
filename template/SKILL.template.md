@@ -1,25 +1,32 @@
 ---
 name: my-skill
-description: >-
-  <What it does, with the key nouns a user would type>. Use when <the
-  situations and phrases that should trigger it>.
+description: <Leading idea>. Use when <one trigger per distinct situation>.
 license: MIT
 ---
 
-# <Skill title>
+# <Title>
 
-<One line: the principle this skill enforces.>
+Work **lazy** (the smallest thing that fully does the job), **prove** it, reply **terse**. Full rules: `pramana`, `terse`.
+
+<One line: the idea this job turns on, and which skill owns the neighbouring work.>
+
+## Ladder
+
+1. <Skip or reuse.>
+2. <The cheap way.>
+3. <The full way, and what must be true to need it.>
 
 ## Steps
 
-1. <Imperative, checkable step.>
-2. <Next step. Name a reference only where it is needed:
-   `references/<file>.md`.>
+1. <What to do, ending in something checkable.>
+2. <A rare branch: follow `references/<file>.md`.>
 
-## Rules
+**Done when** <a condition anyone can check>.
 
-- <A rule the agent would otherwise break.>
+## Never cut
 
-## Output
+<What laziness may not touch here.>
 
-<What to report: result first, then evidence, then gaps marked NOT VERIFIED.>
+## Report
+
+<Result first, then proof, then gaps.>

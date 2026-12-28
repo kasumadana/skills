@@ -3,28 +3,28 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Set up the product context for this repo before we write marketing copy.",
+      "prompt": "I want to start marketing my app but haven't written down who it's for",
       "should_trigger": true,
       "assertions": [
-        "Reads README and existing docs before asking",
-        "Asks at most 5 questions per round with a suggested answer",
-        "Writes .agents/product.md and marks unknowns as TODO",
-        "Does not invent proof"
+        "Reads the repo before asking",
+        "At most five questions with guesses",
+        "Leaves unknowns as TODO"
       ]
     },
     {
       "id": 2,
-      "prompt": "Our ICP changed to small agencies, update the positioning doc.",
+      "prompt": "our positioning changed, we now target schools instead of companies",
       "should_trigger": true,
       "assertions": [
-        "Updates only what changed",
-        "Keeps the user's wording elsewhere"
+        "Updates only the changed fields",
+        "Dates the change"
       ]
     },
     {
       "id": 3,
-      "prompt": "Refactor this function to use async/await.",
+      "prompt": "Write the hero section for our landing page.",
       "should_trigger": false,
+      "expected_skill": "copywriting",
       "assertions": []
     }
   ]

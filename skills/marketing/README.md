@@ -1,9 +1,13 @@
-# Marketing
+# Marketing and sales
 
-Getting the work in front of people: page copy, SEO, launches, social posts and outreach for clients. Every skill drafts; you publish and send.
+Getting the right people to notice, buy and stay. Every skill drafts; you publish, send and pay.
 
-- **[copywriting](./copywriting/SKILL.md)**: Write or rewrite marketing copy for landing pages, home, pricing, feature and about pages: one reader, one action, specific claims backed by real proof.
-- **[launch-plan](./launch-plan/SKILL.md)**: Plan a launch for a product, feature, game update or open-source project: goal, audience, channels ranked by fit, assets, a dated timeline and a launch-day runbook.
-- **[outreach](./outreach/SKILL.md)**: Draft short, personal cold emails and DMs for freelance clients, partnerships, collaborations or sponsors, plus polite follow-ups, based on real research about each recipient.
-- **[seo-audit](./seo-audit/SKILL.md)**: Audit a site or page for search visibility: crawling, indexing, titles and metadata, structure, internal links, structured data, speed and search intent, with fixes ranked by impact and effort.
-- **[social-content](./social-content/SKILL.md)**: Draft social posts and a simple content plan for a personal or product brand: build-in-public updates, threads, LinkedIn posts, carousels and short video scripts, repurposed from real work.
+| Role | Skill | Covers |
+|---|---|---|
+| Content, social, PR and community | [content-marketing](./content-marketing/SKILL.md) | Posts, video, newsletters, PR, partners, community. |
+| Copywriter | [copywriting](./copywriting/SKILL.md) | Pages and headlines that sell honestly. |
+| Growth, lifecycle and CRO marketer | [growth](./growth/SKILL.md) | Conversion, onboarding, retention, email, referrals. |
+| Performance marketer | [paid-ads](./paid-ads/SKILL.md) | Campaigns, creative, tracking, budget. |
+| Product marketer, founder | [product-marketing](./product-marketing/SKILL.md) | Positioning, pricing, competitors, launches. |
+| Sales, freelancer, business development | [sales](./sales/SKILL.md) | Prospects, outreach, calls, proposals. |
+| SEO specialist | [seo](./seo/SKILL.md) | Search, AI answers, app stores. |

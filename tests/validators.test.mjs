@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseSkillFile } from '../scripts/lib/skills.mjs';
+import { listSkills, parseSkillFile } from '../scripts/lib/skills.mjs';
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const detect = resolve(rootDir, 'skills/core/pramana/scripts/detect.mjs');
@@ -15,10 +15,10 @@ const run = (script, args = []) =>
   spawnSync('node', [resolve(rootDir, script), ...args], { cwd: rootDir, encoding: 'utf8' });
 
 // Builds a throwaway repo with one skill, so bad skills never live in this repo.
-function withSkill({ name = 'demo', folder = name, frontmatter, body = '# Demo\n\nDo the thing.\n', evals, files = {} }, fn) {
+function withSkill({ name = 'demo', folder = name, category = 'core', frontmatter, body = '# Demo\n\nDo the thing.\n', evals, files = {} }, fn) {
   const dir = mkdtempSync(join(tmpdir(), 'skills-test-'));
   try {
-    const skillDir = join(dir, 'skills', 'core', folder);
+    const skillDir = join(dir, 'skills', category, folder);
     mkdirSync(join(skillDir, 'evals'), { recursive: true });
     const fm = frontmatter ?? `name: ${name}\ndescription: Does a demo thing. Use when testing the validator.`;
     writeFileSync(join(skillDir, 'SKILL.md'), `---\n${fm}\n---\n\n${body}`);
@@ -26,7 +26,7 @@ function withSkill({ name = 'demo', folder = name, frontmatter, body = '# Demo\n
       skill_name: name,
       evals: [
         { id: 1, prompt: 'demo please', should_trigger: true, assertions: ['does the demo'] },
-        { id: 2, prompt: 'unrelated', should_trigger: false, assertions: [] },
+        { id: 2, prompt: 'unrelated', should_trigger: false, expected_skill: null, assertions: [] },
       ],
     };
     if (evals !== null) writeFileSync(join(skillDir, 'evals', 'evals.json'), JSON.stringify(evalsData));
@@ -140,6 +140,67 @@ test('validator rejects evals without a should-not-trigger case', () => {
   });
 });
 
+test('validator rejects a near miss that names an unknown skill', () => {
+  withSkill({
+    evals: {
+      skill_name: 'demo',
+      evals: [
+        { id: 1, prompt: 'a', should_trigger: true, assertions: ['x'] },
+        { id: 2, prompt: 'b', should_trigger: false, expected_skill: 'nope', assertions: [] },
+      ],
+    },
+  }, (dir) => {
+    const r = validate(dir);
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /expected_skill/);
+  });
+});
+
+test('validator rejects a description over the house limit', () => {
+  withSkill({ frontmatter: `name: demo\ndescription: Use when ${'x'.repeat(200)}` }, (dir) => {
+    const r = validate(dir);
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /house limit 200/);
+  });
+});
+
+test('validator wants base line, ladder and report outside core', () => {
+  withSkill({ category: 'workflow' }, (dir) => {
+    const r = validate(dir);
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /base line/);
+    assert.match(r.stderr, /Ladder/);
+    assert.match(r.stderr, /Report/);
+  });
+});
+
+test('template passes the same checks as a shipped skill', () => {
+  const body = readFileSync(join(rootDir, 'template', 'SKILL.template.md'), 'utf8').split('---\n').slice(2).join('---\n');
+  withSkill({
+    category: 'workflow',
+    body: body.replace('references/<file>.md', 'references/here.md'),
+    files: { 'references/here.md': '# Here\n' },
+  }, (dir) => {
+    const r = validate(dir);
+    assert.equal(r.status, 0, r.stderr);
+  });
+});
+
+test('names and descriptions stay free of stacks and platforms', () => {
+  const products = /\b(roblox|unity|unreal|godot|blender|next\.?js|react|vue|svelte|supabase|firebase|postgres\w*|mysql|aws|azure|gcp|kubernetes|docker|vercel|github|python|typescript|javascript|figma)\b/i;
+  for (const skill of listSkills(rootDir)) {
+    const { data } = parseSkillFile(readFileSync(skill.file, 'utf8'));
+    assert.doesNotMatch(`${data.name} ${data.description}`, products, skill.path);
+  }
+});
+
+test('the global rules stay short and name only real skills', () => {
+  const rules = readFileSync(join(rootDir, 'rules', 'global.md'), 'utf8');
+  assert.ok(rules.length < 2000, `${rules.length} characters`);
+  const names = new Set(listSkills(rootDir).map((s) => s.name));
+  for (const [, word] of rules.matchAll(/`([a-z0-9-]+)`/g)) assert.ok(names.has(word), word);
+});
+
 test('frontmatter parser reads folded blocks and nested maps', () => {
   const { data, error } = parseSkillFile(
     '---\nname: x\ndescription: >-\n  first line\n  second line\nmetadata:\n  version: "1.0"\n---\nbody\n',
@@ -175,3 +236,9 @@ for (const [rule, file] of failCases) {
     assert.ok(findings.some((f) => f.rule === rule), `expected ${rule}`);
   });
 }
+
+test('detect scans every path it is given', () => {
+  const r = spawnSync('node', [detect, join(fixtures, 'fail', 'secret.js'), join(fixtures, 'fail', 'empty-catch.js'), '--json'], { cwd: rootDir, encoding: 'utf8' });
+  const rules = JSON.parse(r.stdout).map((f) => f.rule);
+  assert.ok(rules.includes('SECRET001') && rules.includes('CODE001'));
+});

@@ -1,0 +1,32 @@
+{
+  "skill_name": "delegate",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "there are 40 failing tests across 6 unrelated packages, fix them all",
+      "should_trigger": true,
+      "assertions": [
+        "Groups by independent package",
+        "Briefs carry boundaries and checks",
+        "Verifies each diff before calling it done"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "here's the 12-task plan, just run it, I'm going to sleep",
+      "should_trigger": true,
+      "assertions": [
+        "Orders by dependencies",
+        "Logs rulings and stops only for irreversible steps",
+        "Keeps a ledger"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Continue this in a new session tomorrow, write down where we are.",
+      "should_trigger": false,
+      "expected_skill": "handoff",
+      "assertions": []
+    }
+  ]
+}

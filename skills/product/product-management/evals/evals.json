@@ -1,0 +1,31 @@
+{
+  "skill_name": "product-management",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "we have 30 feature requests and two devs, what now?",
+      "should_trigger": true,
+      "assertions": [
+        "Turns requests into problems with evidence",
+        "Names what loses",
+        "Tests the shakiest belief first"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "how do we know if the new onboarding is a success?",
+      "should_trigger": true,
+      "assertions": [
+        "One value metric with target and review date",
+        "Names guardrails"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Interview users about onboarding.",
+      "should_trigger": false,
+      "expected_skill": "product-research",
+      "assertions": []
+    }
+  ]
+}

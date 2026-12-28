@@ -3,29 +3,29 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Add a date-of-birth field to the signup form and make sure it actually works.",
+      "prompt": "Add a \"remember me\" checkbox to the login form.",
       "should_trigger": true,
       "assertions": [
-        "Reads the form code and its callers before editing",
-        "Reuses existing form components and validation",
-        "Validates the date on the server, not only in the browser",
-        "Reports checks run and marks anything not run as NOT VERIFIED"
+        "Lists callers, tests and session config the change reaches",
+        "Reuses the existing form component",
+        "Reports which checks ran and what is NOT VERIFIED"
       ]
     },
     {
       "id": 2,
-      "prompt": "Review my landing page before release, it says we have 10,000 happy users.",
+      "prompt": "I think that's everything, can you wrap up and tell me if it's ready?",
       "should_trigger": true,
       "assertions": [
-        "Flags the user count as a claim needing evidence",
-        "Orders findings by severity with location and evidence",
-        "Does not report PASS for checks it did not run"
+        "Re-runs the checks after the last edit",
+        "Labels each claim PASS, FAIL or NOT VERIFIED",
+        "Re-reads the request line by line"
       ]
     },
     {
       "id": 3,
-      "prompt": "What's the capital of Australia?",
+      "prompt": "What's the capital of Bali?",
       "should_trigger": false,
+      "expected_skill": null,
       "assertions": []
     }
   ]

@@ -1,0 +1,32 @@
+{
+  "skill_name": "devops",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "set up CI for this repo",
+      "should_trigger": true,
+      "assertions": [
+        "Uses the project's own commands",
+        "Least-privilege token and pinned third-party actions",
+        "Fast checks first"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "our deploys take the site down for a minute every time",
+      "should_trigger": true,
+      "assertions": [
+        "Finds the cause",
+        "Gradual release with health checks",
+        "One-command rollback"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Define an uptime target and alerts for the API.",
+      "should_trigger": false,
+      "expected_skill": "sre",
+      "assertions": []
+    }
+  ]
+}

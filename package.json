@@ -1,9 +1,10 @@
 {
   "name": "kasumadana-skills",
   "version": "3.0.0",
-  "description": "Lean, evidence-first agent skills for engineering, product, marketing and creative work",
+  "description": "Lazy, proven, terse: agent skills for every role on a product team, from engineering and data to product, design and marketing.",
   "type": "module",
   "bin": {
+    "kasumadana-skills": "bin/install.mjs",
     "pramana": "skills/core/pramana/scripts/detect.mjs"
   },
   "scripts": {
@@ -11,7 +12,7 @@
     "validate": "node scripts/validate-skills.mjs",
     "check-manifest": "node scripts/check-manifest.mjs",
     "check-links": "node scripts/check-links.mjs",
-    "detect": "node skills/core/pramana/scripts/detect.mjs scripts/",
+    "detect": "node skills/core/pramana/scripts/detect.mjs scripts/ bin/ hooks/",
     "bump": "node scripts/bump-version.mjs",
     "ci": "npm run validate && npm run check-manifest && npm run check-links && npm test && npm run detect"
   },
@@ -21,9 +22,10 @@
     "codex",
     "skills",
     "engineering",
-    "marketing",
+    "data",
     "product",
-    "roblox",
+    "design",
+    "marketing",
     "verification"
   ],
   "author": "Kasuma Dana",

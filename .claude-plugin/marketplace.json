@@ -10,9 +10,19 @@
       "name": "kasumadana-skills",
       "source": "./",
       "version": "3.0.0",
-      "description": "Lean, evidence-first agent skills for engineering, product, marketing and creative work.",
+      "description": "Lazy, proven, terse: agent skills for every role on a product team, from engineering and data to product, design and marketing.",
       "category": "productivity",
-      "keywords": ["skills", "engineering", "marketing", "product", "roblox", "verification"]
+      "keywords": [
+        "skills",
+        "agent-skills",
+        "engineering",
+        "data",
+        "ai",
+        "product",
+        "design",
+        "marketing",
+        "verification"
+      ]
     }
   ]
 }

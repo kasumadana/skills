@@ -1,0 +1,32 @@
+{
+  "skill_name": "content-marketing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I fixed a nasty bug today, turn it into something I can post",
+      "should_trigger": true,
+      "assertions": [
+        "One idea from the real work",
+        "Strong first line",
+        "Shaped for the chosen platform"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "we should have a blog I guess, what would we even write?",
+      "should_trigger": true,
+      "assertions": [
+        "Themes tied to audience questions",
+        "A pace that can be kept",
+        "Reuses existing work first"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our blog gets no Google traffic.",
+      "should_trigger": false,
+      "expected_skill": "seo",
+      "assertions": []
+    }
+  ]
+}

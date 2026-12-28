@@ -1,0 +1,31 @@
+{
+  "skill_name": "domain-model",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "half the code says \"workspace\", the other half \"organization\", are they the same thing?",
+      "should_trigger": true,
+      "assertions": [
+        "Reads how the code uses both",
+        "Proposes one canonical term",
+        "Updates the glossary"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "we picked Kafka over a plain queue, six months from now nobody will remember why",
+      "should_trigger": true,
+      "assertions": [
+        "Writes a decision record with alternatives",
+        "States what would reopen it"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Come up with a name for our new product.",
+      "should_trigger": false,
+      "expected_skill": "brand-design",
+      "assertions": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "skill_name": "customer-support",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "customer says they were charged twice and is furious, what do I say?",
+      "should_trigger": true,
+      "assertions": [
+        "Checks the account facts first",
+        "Names the problem and next step in the first lines",
+        "Leaves the refund decision to the user"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "we get the same password question ten times a day",
+      "should_trigger": true,
+      "assertions": [
+        "Fixes the cause or the page first",
+        "Then a saved reply"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Win back users who cancelled with an email series.",
+      "should_trigger": false,
+      "expected_skill": "growth",
+      "assertions": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "skill_name": "backend",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We need to receive payment notifications from our payment provider",
+      "should_trigger": true,
+      "assertions": [
+        "Verifies the signature",
+        "Handles duplicates and wrong order",
+        "Answers fast and processes later"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "users can cancel an order through the app, add it on the server",
+      "should_trigger": true,
+      "assertions": [
+        "Checks ownership of the order",
+        "Uses a transaction",
+        "Tests wrong owner and bad input"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "This query takes 9 seconds.",
+      "should_trigger": false,
+      "expected_skill": "database",
+      "assertions": []
+    }
+  ]
+}

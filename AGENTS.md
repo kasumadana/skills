@@ -1,57 +1,47 @@
 # Repo rules for agents and contributors
 
-This repo ships agent skills. Keep them small, correct and in step with the
-manifests. `npm run ci` checks most of the rules below; run it before every
-commit.
+This repo ships agent skills for every role. `npm run ci` checks most of what follows; run it before each commit.
 
 ## Layout
 
-- `skills/<category>/<name>/` holds only shipped skills. Categories: `core`,
-  `engineering`, `product`, `marketing`, `creative`, `meta`.
-- `drafts/<name>/` holds skills being tried. `archive/<name>/` holds retired
-  ones. Neither is listed in a manifest or a README catalog.
-- Codex installs everything under `skills/`, so nothing unshipped may live
-  there.
+- `skills/<category>/<name>/` holds only shipped skills. Categories: `core` (the base), `workflow` (how to work), and by role `engineering`, `data-ai`, `product`, `design`, `marketing`.
+- `drafts/<name>/` holds skills being tried, `archive/<name>/` retired ones. Neither ships. Codex installs everything under `skills/`, so nothing else may live there.
+- `rules/global.md` is the single source of the working rules. The installer (`bin/`) and the Claude Code hook (`hooks/`) read it. Keep it under 2,000 characters: it loads in every session of every harness.
 
 ## A skill
 
-- `SKILL.md` with `name` (same as the folder) and `description`
-  (`<what>. Use when <triggers>.`, max 1024 characters). `license: MIT`.
-- Body under ~200 lines; 500 lines and 20,000 bytes are hard limits. Detail
-  needed only sometimes goes in `references/`, one level deep, named from
-  the step that needs it.
-- Every file the body names in backticks (`references/...`, `scripts/...`)
-  must exist.
-- `evals/evals.json` with at least 2 cases, including one that should not
-  trigger.
-- Instructions are imperative and checkable. End with an Output section:
-  result first, gaps last.
-- Skill text is original. Do not copy text from other skill repos; credit
-  ideas in the README.
+Method: `skills/workflow/write-skill/`. Shape: `template/`.
+
+- **Universal.** Names, descriptions and steps name the job, never a stack or platform. A product may appear as a marked example or as the source of a fact.
+- **Description:** at most 200 characters, `<leading idea>. Use when <one trigger per situation>.` All names and descriptions together stay under 8,000 characters, because agents drop descriptions beyond that.
+- **Territory:** one skill owns each trigger. Before adding one, read the neighbours and say in the body who owns the border cases.
+- **Base line** under the title, word for word as in `template/`. The full rules live only in `pramana` and `terse`.
+- **Ladder:** what lazy means for this job, cheapest rung first.
+- **Steps** end in something checkable, with a **Done when**.
+- **Never cut:** what laziness may not touch in this job.
+- **Report:** what to say, in which order.
+- Body under 100 lines. Detail for one branch goes in `references/`, named at that branch.
+- Say what to do. Keep a prohibition only as a guardrail.
+- Facts that change carry a link to the owner's page and the month they were checked.
+- `evals/evals.json`: two or more prompts that should fire it, worded as people talk, and a near miss with `expected_skill`.
+- Text is original. Ideas from others are credited in the README.
 
 ## Shipping a skill
 
-When you add, rename or remove a shipped skill, update in the same commit:
+In the same commit: `.claude-plugin/plugin.json`, the category README, the top README, `CHANGELOG.md`. `rules/global.md` names only examples; change it when a workflow skill comes or goes.
 
-1. `.claude-plugin/plugin.json` `skills` array
-2. the category `skills/<category>/README.md`
-3. the catalog in the top `README.md`
-4. `CHANGELOG.md`
+## The installer
+
+It edits files that belong to other people. Every change to `bin/` keeps these true, with a test: text outside the markers is untouched, a second run changes nothing, uninstall restores the file, damaged markers stop it, a symlink survives. Tests use a temporary home, never the real one. A new harness needs a link to its own docs in `docs/global-rules.md`.
 
 ## Versions
 
-One version for the whole repo, in `package.json`, `.claude-plugin/plugin.json`,
-`.claude-plugin/marketplace.json` and `.codex-plugin/plugin.json`. Change it
-only with `npm run bump -- <version>`, and add a CHANGELOG entry. Semver:
-a removed or renamed skill is a major bump, a new skill is minor, a fix is
-a patch.
+One version everywhere, set only with `npm run bump -- <version>`, plus a CHANGELOG entry. Removed or renamed skill: major. New skill: minor. Fix: patch.
 
-## Writing style
+## Style
 
-Plain words, short sentences, no em dashes, no marketing filler. Numbers and
-claims in skills must be checkable or marked as something to check.
+Plain words, short sentences, no em dashes, no filler.
 
 ## Pull requests
 
-Target `main` from a branch. Describe what changed, which checks ran, and
-what is not verified. Do not merge your own PR.
+Branch to `main`. Say what changed, which checks ran, what is not verified. Someone else merges.

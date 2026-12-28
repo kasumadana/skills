@@ -8,7 +8,7 @@ const rootDir = resolve(__dirname, '..');
 
 // Parse CLI args
 const args = process.argv.slice(2);
-let targetPath = '.';
+const targetPaths = [];
 let jsonOutput = false;
 let filterSeverity = null;
 
@@ -18,11 +18,11 @@ for (let i = 0; i < args.length; i++) {
   } else if (args[i] === '--severity' && args[i + 1]) {
     filterSeverity = args[++i].toUpperCase();
   } else if (!args[i].startsWith('-')) {
-    targetPath = args[i];
+    targetPaths.push(args[i]);
   }
 }
 
-const fullTarget = resolve(process.cwd(), targetPath);
+const fullTargets = (targetPaths.length > 0 ? targetPaths : ['.']).map((p) => resolve(process.cwd(), p));
 
 // Rule definitions
 const RULES = [
@@ -176,7 +176,7 @@ function getFiles(dir, ignores = ['node_modules', '.git']) {
 
 // Collect findings
 const findings = [];
-const scannedFiles = getFiles(fullTarget);
+const scannedFiles = fullTargets.flatMap((target) => getFiles(target));
 
 for (const file of scannedFiles) {
   let content;

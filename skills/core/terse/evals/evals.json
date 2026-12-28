@@ -3,28 +3,28 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "caveman mode pls, why is my docker build slow",
+      "prompt": "be brief, you're burning my tokens",
       "should_trigger": true,
       "assertions": [
-        "Opens with the likely cause, no greeting",
-        "Keeps commands and flags exact",
-        "No closing offer or pleasantry"
+        "First sentence is the answer",
+        "No greeting, recap or closing offer",
+        "Code and numbers unchanged"
       ]
     },
     {
       "id": 2,
-      "prompt": "Be brief: how do I undo my last git commit but keep the changes?",
+      "prompt": "Which port does the dev server use?",
       "should_trigger": true,
       "assertions": [
-        "Answer fits in a few lines",
-        "Gives the exact command `git reset --soft HEAD~1`",
-        "Mentions the difference from --hard only if it prevents data loss"
+        "One short line",
+        "Exact port number and where it is set"
       ]
     },
     {
       "id": 3,
-      "prompt": "Write a detailed 2,000-word essay on the history of the printing press.",
+      "prompt": "Write the onboarding guide for new hires.",
       "should_trigger": false,
+      "expected_skill": "tech-writing",
       "assertions": []
     }
   ]

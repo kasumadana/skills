@@ -1,50 +1,50 @@
 ---
 name: copywriting
-description: >-
-  Write or rewrite marketing copy for landing pages, home, pricing, feature
-  and about pages: one reader, one action, specific claims backed by real
-  proof. Use when the user wants page copy, a headline, a hero section, a
-  value proposition, a call to action, or says the current copy is weak.
+description: Words that sell honestly. Use when writing or editing landing, pricing or product pages, headlines, CTAs or ads text.
 license: MIT
 ---
 
 # Copywriting
 
-Clear beats clever. Specific beats impressive.
+Work **lazy** (the smallest thing that fully does the job), **prove** it, reply **terse**. Full rules: `pramana`, `terse`.
 
-## Before writing
+Clear beats clever, specific beats loud, true beats both.
 
-1. Read `.agents/product.md` (or `.agents/product-marketing.md`). If neither
-   exists, run the product-context skill first or ask the 3 questions that
-   matter: who reads this, what should they do next, why should they trust it.
-2. Read the current page and any customer words you can find (reviews,
-   support tickets, interviews). Reuse their phrasing.
-3. Decide the one reader and the one action for this page.
+Interface labels and errors belong to `product-design`.
 
-## Page shape (adapt, do not pad)
+## Ladder
 
-1. **Hero:** what it is, who it is for, the outcome. Headline under ~10
-   words; subhead adds the how. One primary CTA.
-2. **Problem:** the pain in the reader's words.
-3. **How it works:** 3 steps or 3 benefits, each tied to a feature.
-4. **Proof:** real numbers, named customers, quotes with permission. If there
-   is none yet, show the product itself (screenshot, demo, free tier).
-5. **Objections:** price, effort, risk, switching cost. Answer each plainly.
-6. **CTA:** repeat the action with what happens after the click.
+1. **Cut.** Most copy improves by losing a third.
+2. **Swap in the customer's words** from reviews, calls and tickets.
+3. **Move the best line up.**
+4. **Rewrite one section.**
+5. **Rewrite the page.**
 
-## Rules
+## Before a word
 
-- Never invent metrics, testimonials, logos, awards or user counts. Leave a
-  marked gap instead: `[PROOF NEEDED: ...]`.
-- Benefits name a concrete result ("send invoices in 2 clicks"), not a
-  feeling ("supercharge your workflow").
-- Cut filler: seamless, revolutionary, unlock, elevate, cutting-edge,
-  game-changer, next-level, all-in-one.
-- CTA labels say what happens: "Start free trial", not "Submit".
-- Match the product's voice and the reader's language.
+Reader, what they believe now, what they should do next, why they would hesitate, what proof you have. From `.agents/product.md`, or ask. One page, one reader, one action.
 
-## Output
+## Write
 
-The copy section by section, ready to paste. For the headline and the CTA,
-give 2 options each with a one-line reason and your pick. End with the list
-of `[PROOF NEEDED]` gaps.
+1. **Headline:** what they get, in words they would say. A stranger should get it in five seconds.
+2. **Next line:** how, or for whom.
+3. **Show it:** the real product beats an adjective.
+4. **Body** in the order of their questions: is this for me, does it work, what does it cost me, what if it fails, what now?
+5. **Each claim meets its proof** in the same breath. Feature, then what it lets them do.
+6. **Button:** says what happens next. "Start free, no card" only if it is true.
+
+## Edit, one pass each
+
+Clear? Could a rival say this line too? So what? Prove it. Shorter. Read it aloud. Then take out the machine's habits: "it's not X, it's Y", threes by reflex, "seamless", "unlock", "elevate", a dash in every sentence, a last line that repeats the first.
+
+Editing someone's text keeps their voice. Show what changed and why.
+
+**Done when** each sentence would be missed, and each claim has a source.
+
+## Never cut
+
+Truth. Missing proof is written `[NEED: customer number]` and stays visible. Reviews are real, unpaid or labelled ([FTC rule](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers)). Price and conditions near the button.
+
+## Report
+
+The copy, ready to paste. Two options for headline and button with your pick and why. The list of `[NEED]`.

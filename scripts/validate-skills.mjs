@@ -15,7 +15,13 @@ const rootDir = rootFlag >= 0
 
 const MAX_LINES = 500;          // spec recommendation for SKILL.md
 const MAX_BYTES = 20000;        // Claude Code re-attaches skills cut at 20k chars after compaction
-const WARN_LINES = 200;         // house budget: keep the always-loaded part small
+const WARN_LINES = 100;         // house budget for the body
+const MAX_DESCRIPTION = 200;    // house budget: descriptions load in every session
+// Claude Code gives the whole skill list about 1% of the context window
+// (code.claude.com/docs/en/skills), roughly 8,000 characters on a 200k model.
+const MAX_LISTING = 8000;
+const PLUGIN_PREFIX = 'kasumadana-skills:';
+const BASE_LINE = 'Work **lazy** (the smallest thing that fully does the job), **prove** it, reply **terse**. Full rules: `pramana`, `terse`.';
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const KNOWN_KEYS = new Set([
   'name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools',
@@ -26,6 +32,8 @@ const errors = [];
 const warnings = [];
 const seenNames = new Map();
 const skills = listSkills(rootDir);
+const shippedNames = new Set(skills.map((s) => s.name));
+let listing = 0;
 
 if (skills.length === 0) errors.push('no skills found under skills/<category>/<name>/');
 
@@ -64,6 +72,8 @@ for (const skill of skills) {
     fail('missing `description`');
   } else {
     if (description.length > 1024) fail(`\`description\` is ${description.length} characters (limit 1024)`);
+    if (description.length > MAX_DESCRIPTION) fail(`\`description\` is ${description.length} characters (house limit ${MAX_DESCRIPTION}); one trigger per situation`);
+    listing += PLUGIN_PREFIX.length + skill.name.length + description.length + 4;
     if (!/\bUse when\b/.test(description)) fail('`description` must say when to use the skill ("Use when ...")');
   }
 
@@ -75,6 +85,13 @@ for (const skill of skills) {
   }
 
   if (!body || !body.trim()) fail('empty body after the frontmatter');
+
+  // Core defines the base; every other skill builds on it the same way.
+  if (skill.category !== 'core') {
+    if (!(body || '').includes(BASE_LINE)) fail('missing the base line that points to pramana and terse (see template/)');
+    if (!/^## .*ladder/im.test(body || '')) fail('missing a "Ladder" section: what lazy means for this job');
+    if (!/^## Report$/m.test(body || '')) fail('missing a "## Report" section: what to say, in what order');
+  }
 
   // Every file the body names by relative path must exist, one level from the skill.
   const referenced = new Set();
@@ -109,11 +126,16 @@ for (const skill of skills) {
     if (!Array.isArray(c.assertions) || (c.should_trigger && c.assertions.length === 0)) {
       fail(`eval ${n + 1} needs an assertions array (non-empty when it should trigger)`);
     }
+    if (c.should_trigger === false && c.expected_skill !== null && !shippedNames.has(c.expected_skill)) {
+      fail(`eval ${n + 1} needs expected_skill: the skill that should fire instead, or null`);
+    }
   });
   if (!cases.some((c) => c.should_trigger === false)) {
     fail('evals/evals.json needs at least one should_trigger: false case');
   }
 }
+
+if (listing > MAX_LISTING) errors.push(`all names and descriptions take ${listing} characters (limit ${MAX_LISTING}); agents would drop some`);
 
 for (const w of warnings) console.warn(`warning: ${w}`);
 if (errors.length > 0) {
@@ -121,4 +143,4 @@ if (errors.length > 0) {
   console.error(`\n${errors.length} problem(s) in ${skills.length} skill(s).`);
   process.exit(1);
 }
-console.log(`All ${skills.length} skills valid.`);
+console.log(`All ${skills.length} skills valid. The list costs ${listing} of ${MAX_LISTING} characters.`);

@@ -3,28 +3,29 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Rewrite the hero section of our landing page, it's too vague.",
+      "prompt": "our homepage says \"the all-in-one platform to supercharge your workflow\", make it better",
       "should_trigger": true,
       "assertions": [
-        "Reads the product context file or asks who, what action and why trust",
-        "Gives 2 headline options with a pick",
-        "Does not invent metrics or testimonials",
-        "Marks missing proof as PROOF NEEDED"
+        "Asks or reads who it is for",
+        "Concrete headline options with a pick",
+        "Marks missing proof"
       ]
     },
     {
       "id": 2,
-      "prompt": "write pricing page copy for our 3 plans",
+      "prompt": "tighten this product description, keep it sounding like me",
       "should_trigger": true,
       "assertions": [
-        "Answers objections like price and switching cost",
-        "CTA labels say what happens"
+        "Keeps the voice",
+        "Cuts and shows changes",
+        "No new claims"
       ]
     },
     {
       "id": 3,
-      "prompt": "Fix this SQL query, it returns duplicates.",
+      "prompt": "Why does our signup page convert so badly?",
       "should_trigger": false,
+      "expected_skill": "growth",
       "assertions": []
     }
   ]

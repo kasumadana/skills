@@ -1,0 +1,32 @@
+{
+  "skill_name": "prototype",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I can't picture which dashboard layout works, show me some options",
+      "should_trigger": true,
+      "assertions": [
+        "Builds at least three structurally different variants",
+        "Uses realistic content",
+        "Marks it as a prototype"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "not sure this state machine for refunds holds up, can we try it out quickly?",
+      "should_trigger": true,
+      "assertions": [
+        "Prints full state after each action",
+        "Tries out-of-order events",
+        "Ends with a verdict"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Build the refund flow for production.",
+      "should_trigger": false,
+      "expected_skill": "backend",
+      "assertions": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "skill_name": "handoff",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm stopping here for today, someone else picks this up tomorrow",
+      "should_trigger": true,
+      "assertions": [
+        "States done, in progress and not started with proof",
+        "Names dead ends",
+        "One concrete next move"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "that session was a mess, what should we change so it doesn't happen again?",
+      "should_trigger": true,
+      "assertions": [
+        "Names costly moments",
+        "Proposes environment fixes, worst first"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a status update for my manager about this week.",
+      "should_trigger": false,
+      "expected_skill": "project-management",
+      "assertions": []
+    }
+  ]
+}

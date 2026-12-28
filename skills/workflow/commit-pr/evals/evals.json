@@ -1,0 +1,32 @@
+{
+  "skill_name": "commit-pr",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "ok commit this",
+      "should_trigger": true,
+      "assertions": [
+        "Reads the staged diff first",
+        "Follows the repo's message style",
+        "Splits unrelated changes"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "write the PR description for this branch",
+      "should_trigger": true,
+      "assertions": [
+        "Has before and after",
+        "Lists checks that ran and what is NOT VERIFIED",
+        "States risk and how to undo it"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Review this PR for bugs.",
+      "should_trigger": false,
+      "expected_skill": "code-review",
+      "assertions": []
+    }
+  ]
+}
